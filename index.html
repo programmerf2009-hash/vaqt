@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soat & Sana</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <div class="date-section">
+        <span id="kun-nomi"></span>
+        <span id="sana"></span>
+      </div>
+
+      <div class="clock-section">
+        <div class="time-block">
+          <span id="soat">00</span>
+          <label>Soat</label>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <span id="daqiqa">00</span>
+          <label>Daqiqa</label>
+        </div>
+        <div class="colon">:</div>
+        <div class="time-block">
+          <span id="soniya">00</span>
+          <label>Soniya</label>
+        </div>
+      </div>
+
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const kunlar = ["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
+    const oylar  = ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"];
+
+    function update() {
+      const now = new Date();
+
+      const h = String(now.getHours()).padStart(2,'0');
+      const m = String(now.getMinutes()).padStart(2,'0');
+      const s = String(now.getSeconds()).padStart(2,'0');
+
+      document.getElementById('soat').textContent    = h;
+      document.getElementById('daqiqa').textContent  = m;
+      document.getElementById('soniya').textContent  = s;
+
+      document.getElementById('kun-nomi').textContent =
+        kunlar[now.getDay()];
+      document.getElementById('sana').textContent =
+        `${now.getDate()} ${oylar[now.getMonth()]} ${now.getFullYear()}`;
+
+      // Progress bar: kun ichida qancha vaqt o'tdi
+      const totalSec  = 24 * 3600;
+      const passedSec = now.getHours()*3600 + now.getMinutes()*60 + now.getSeconds();
+      const pct = (passedSec / totalSec) * 100;
+      document.getElementById('progress').style.width = pct + '%';
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
